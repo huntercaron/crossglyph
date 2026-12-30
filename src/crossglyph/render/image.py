@@ -9,7 +9,7 @@ a simulator screenshot of the same text are directly comparable.
 Two things about the framebuffer the passes land in:
 
 * It is in the selected reader's *panel* layout, one bit per pixel, MSB first:
-  800x480 for X4 or 792x528 for X3. The portrait page is logical, and
+  800x480 for X4, 792x528 for X3 or 768x552 for the EEGOREAD A4. The portrait page is logical, and
   GfxRenderer rotates onto the landscape panel as it draws
   (GfxRenderer.cpp:218). Un-rotating is this module's job.
 * The BW pass paints -- it starts from white paper and *clears* a bit for ink.

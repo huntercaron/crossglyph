@@ -392,7 +392,16 @@ def test_device_geometry_switches_without_stale_dimensions():
     assert (module.call("rc_screen_width"),
             module.call("rc_screen_height")) == (480, 800)
     assert module.call("rc_framebuffer_size") == 800 // 8 * 480
-    assert module.call("rc_set_device", 2) == 0
+
+    assert module.call("rc_set_device", 2) == 1
+    assert (module.call("rc_screen_width"),
+            module.call("rc_screen_height")) == (552, 768)
+    assert (module.call("rc_panel_width"),
+            module.call("rc_panel_height")) == (768, 552)
+    assert module.call("rc_framebuffer_size") == 768 // 8 * 552
+    assert module.call("rc_probe_write_target") == \
+        module.call("rc_probe_framebuffer_ptr")
+    assert module.call("rc_set_device", 3) == 0
 
 
 @needs_wasm

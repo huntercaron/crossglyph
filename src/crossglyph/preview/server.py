@@ -2124,7 +2124,7 @@ def main(argv=None) -> int:
     # point and the slider steps a quarter point.
     parser.add_argument("--size", type=float, default=13,
                         help="point size for --png (default: %(default)s)")
-    parser.add_argument("--device", choices=("x4", "x3"), default="x4",
+    parser.add_argument("--device", choices=("x4", "x3", "a4"), default="x4",
                         help="reader geometry for --png (default: %(default)s)")
     parser.add_argument("--png", metavar="PATH",
                         help="write one page and exit, instead of serving")

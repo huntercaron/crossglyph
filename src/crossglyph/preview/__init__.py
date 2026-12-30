@@ -56,7 +56,7 @@ WORD_SPACINGS = range(50, 201, 25)
 CHARACTER_SPACINGS = range(-2, 3)
 
 #: Reader ids as the render core numbers them.
-DEVICES = {"x4": 0, "x3": 1}
+DEVICES = {"x4": 0, "x3": 1, "a4": 2}
 
 
 @dataclasses.dataclass(frozen=True)

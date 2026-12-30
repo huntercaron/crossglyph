@@ -17,15 +17,17 @@ class HalDisplay {
  public:
   enum RefreshMode { FULL_REFRESH, HALF_REFRESH, FAST_REFRESH };
 
-  // One fixed allocation sized for the larger X3 framebuffer. Changing the
+  // One fixed allocation sized for the largest framebuffer, the EEGO A4's. Changing the
   // selected device changes only the active dimensions; the address stays
   // stable, which is what GfxRenderer expects after begin().
   static constexpr uint16_t X4_WIDTH = 800;
   static constexpr uint16_t X4_HEIGHT = 480;
   static constexpr uint16_t X3_WIDTH = 792;
   static constexpr uint16_t X3_HEIGHT = 528;
+  static constexpr uint16_t A4_WIDTH = 768;
+  static constexpr uint16_t A4_HEIGHT = 552;
   static constexpr uint32_t MAX_BUFFER_SIZE =
-      X3_WIDTH / 8 * X3_HEIGHT;
+      A4_WIDTH / 8 * A4_HEIGHT;
   // GfxRenderer uses these to initialize members before begin() replaces them
   // with the active geometry.
   static constexpr uint16_t DISPLAY_WIDTH = X4_WIDTH;
@@ -54,7 +56,8 @@ class HalDisplay {
   }
 
   // The *panel* is landscape-native: X4 and X4 Pro are 800x480, X3 is
-  // 792x528 (crosspoint-simulator/src/EInkDisplay.h:28-32). The portrait page
+  // 792x528 (crosspoint-simulator/src/EInkDisplay.h:28-32), and the EEGO A4
+  // is 768x552 (freeink-sdk BoardConfig.h, EEGO_A4). The portrait page
   // GfxRenderer exposes is the panel rotated into its default Portrait
   // orientation.
   void setGeometry(uint16_t width, uint16_t height) {

@@ -20,6 +20,7 @@
 #include <GfxRenderer.h>
 #include <SdCardFont.h>
 
+#include "BoardConfig.h"
 #include "HalDisplay.h"
 #include "HalStorage.h"
 
@@ -166,17 +167,24 @@ int rc_init() {
 
 /// Select the reader geometry. The framebuffer allocation does not move;
 /// GfxRenderer::begin() only refreshes its dimensions and write stride.
-/// 0 is X4/X4 Pro (800x480 panel), 1 is X3 (792x528 panel).
+/// 0 is X4/X4 Pro (800x480 panel), 1 is X3 (792x528 panel), 2 is the EEGO A4
+/// (768x552 panel). The A4 also has its own bezel insets, {24, 8, 16, 8} in
+/// the SDK's EEGO_A4 profile, where the Xteink boards take the defaults.
 int rc_set_device(int device_id) {
   rc_init();
   uint16_t width = 0;
   uint16_t height = 0;
+  BoardConfig::ViewableInsets insets = {};
   if (device_id == 0) {
     width = HalDisplay::X4_WIDTH;
     height = HalDisplay::X4_HEIGHT;
   } else if (device_id == 1) {
     width = HalDisplay::X3_WIDTH;
     height = HalDisplay::X3_HEIGHT;
+  } else if (device_id == 2) {
+    width = HalDisplay::A4_WIDTH;
+    height = HalDisplay::A4_HEIGHT;
+    insets = {24, 8, 16, 8};
   } else {
     return 0;
   }
@@ -184,6 +192,7 @@ int rc_set_device(int device_id) {
       display.getDisplayHeight() == height) {
     return 1;
   }
+  BoardConfig::ACTIVE.viewableInsets = insets;
   display.setGeometry(width, height);
   g_renderer.begin();
   g_marginsResolved = false;

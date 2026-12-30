@@ -103,6 +103,26 @@ export const DEVICES = {
              widthMm: 63.74, heightMm: 97.59},
     },
   },
+  // EEGOREAD A4: a 3.98 inch 552x768 panel in a 68.1 x 99.2 mm body, sold in
+  // one colour. The window is the panel less the bezel insets the firmware
+  // keeps text out of (freeink-sdk EEGO_A4: 24 top, 8 sides, 16 bottom), so
+  // the aperture reaches under the frame by those.
+  a4: {
+    native: {width: 552, height: 768},
+    color: "gray",
+    scaled: {
+      frame: {width: 1248, height: 1795},
+      aperture: {x: 90, y: 75, width: 1058, height: 1472, radius: 46},
+      body: {x: 8, y: 8, width: 1221, height: 1779,
+             widthMm: 68.1, heightMm: 99.2},
+    },
+    pixels: {
+      frame: {width: 651, height: 936},
+      aperture: {x: 47, y: 39, width: 552, height: 768, radius: 24},
+      body: {x: 4, y: 4, width: 637, height: 928,
+             widthMm: 68.1, heightMm: 99.2},
+    },
+  },
 };
 
 const CSS_PIXELS_PER_MM = 96 / 25.4;
@@ -200,8 +220,13 @@ function dpr(host = globalThis) {
   return Number(host.devicePixelRatio) || 1;
 }
 
+// The body colour drawn: the reader's own when it is sold in only one.
+function frameColor() {
+  return (DEVICES[model.value] || DEVICES.x4).color || color.value;
+}
+
 function frameUrl(which = variant()) {
-  return `device/${model.value}-${color.value}${SUFFIX[which]}.png`;
+  return `device/${model.value}-${frameColor()}${SUFFIX[which]}.png`;
 }
 
 let fixedColor = false;
@@ -311,6 +336,7 @@ export function layoutDevice() {
   // page at the last size, stretched by the browser to fit the new one.
   drawDevicePage();
   frame.hidden = !shown;
+  color.disabled = Boolean((DEVICES[model.value] || DEVICES.x4).color);
   frame.src = frameUrl();
   frame.style.width = `${device.frame.width * factor}px`;
   frame.style.height = `${device.frame.height * factor}px`;
@@ -566,7 +592,7 @@ export function imageName(whole = false) {
     return `crossglyph-${model.value}-page-zoom${zoom.level}x.png`;
   }
   return `crossglyph-${model.value}`
-         + `${frameShown.checked ? `-${color.value}` : "-page"}.png`;
+         + `${frameShown.checked ? `-${frameColor()}` : "-page"}.png`;
 }
 
 // What the press will do, which depends on a key rather than on any state of
